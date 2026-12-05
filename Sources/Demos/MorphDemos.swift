@@ -123,6 +123,7 @@ struct SpacingDemo: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }
+        .task { await Autoplay.run { withAnimation(.linear(duration: 2.5)) { distance = distance > 30 ? 4 : 60 } } }
     }
 
     private var circles: some View {

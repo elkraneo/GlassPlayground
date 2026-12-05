@@ -6,7 +6,7 @@ Side-by-side examples of Apple's Liquid Glass, done wrong and done right, for iO
 
 Every screen is one rule. It tells you what to do, what to look for, and labels each specimen **Don't** or **Do**.
 
-![Layering mistakes: glass on every row against glass only on the floating bar](docs/layering.gif)
+![Regular, clear and tinted glass adapting as light, dark and colour slide under them](docs/variants.gif)
 
 ## Why
 
@@ -35,6 +35,8 @@ Everything here was typechecked against the Xcode 27.2 SDKs and looked at on a d
 | UIKit glass, AppKit glass | `UIGlassEffect` and `NSGlassEffectView` in their containers |
 
 ![Morphing in slow motion](docs/morph.gif)
+
+![Three glass circles: separate on their own, fusing like drops inside a container](docs/merging.gif)
 
 ## Run it
 
