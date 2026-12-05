@@ -1,0 +1,6 @@
+// Signing for device builds. Copy your values into Local.xcconfig (git-ignored):
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   BUNDLE_PREFIX = com.yourname
+DEVELOPMENT_TEAM =
+BUNDLE_PREFIX = com.example
+#include? "Local.xcconfig"
