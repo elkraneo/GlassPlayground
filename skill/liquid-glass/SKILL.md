@@ -1,13 +1,13 @@
 ---
 name: liquid-glass
-description: Use when adopting, writing or reviewing Apple's Liquid Glass in SwiftUI, UIKit or AppKit on the OS 26 and 27 SDKs (iOS, iPadOS, Mac Catalyst, macOS, tvOS, watchOS) — glassEffect, GlassEffectContainer, glassEffectID, glassEffectUnion, glass button styles, UIGlassEffect, NSGlassEffectView, moving bars and sheets to the new design — or when asked to "add Liquid Glass", make a control "glassy", or fix glass that does not morph, merge or stay legible.
+description: Use when adopting, writing or reviewing Apple's Liquid Glass in SwiftUI, UIKit or AppKit on the OS 26 and 27 SDKs (iOS, iPadOS, Mac Catalyst, macOS, tvOS, watchOS) — glassEffect, GlassEffectContainer, glassEffectID, glassEffectUnion, glass button styles, UIGlassEffect, NSGlassEffectView, moving bars and sheets to the new design — when designing, redesigning or reviewing a bar, tab view, toolbar, sheet, inspector, sidebar or a custom row of controls (chips, pills, a floating button cluster) for those OS versions, even if nobody says "glass" — or when asked to "add Liquid Glass", make a control "glassy", or fix glass that does not morph, merge or stay legible.
 ---
 
 # Liquid Glass
 
 Three kinds of statement appear here; they are marked where it matters.
 
-- **SDK**: names and availability, from the Xcode 27.2 SDKs. `check.sh` typechecks every file in `examples/` (iOS and macOS at 26.0 and 27.0; the custom-glass examples also on tvOS and watchOS) compiles the names cited in prose (`examples/12_names_in_prose_ios.swift`), and confirms that every entry of the wrong-names table in section 11 is rejected.
+- **SDK**: names and availability, from the Xcode 27.2 SDKs. `check.sh` typechecks every file in `examples/` (iOS and macOS at 26.0 and 27.0; the custom-glass examples also on tvOS and watchOS, compiles the names cited in prose (`examples/12_names_in_prose_ios.swift`), and confirms that every entry of the wrong-names table in section 11 is rejected.
 - **Apple**: guidance from WWDC25 sessions 219 (Meet Liquid Glass), 356 (design system), 323 / 284 / 310 (SwiftUI / UIKit / AppKit), the articles "Adopting Liquid Glass" and "Applying Liquid Glass to custom views", and the Human Interface Guidelines.
 - **Observed**: what was seen in the companion app, Glass Playground (https://github.com/elkraneo/GlassPlayground), on macOS 27.2 and an iPhone on iOS 27. Observations are not rules.
 
@@ -29,6 +29,21 @@ The two failures this skill exists to stop: **glass on everything** (a material 
 3. **Custom glass last, and little of it:** a few floating controls the system has no component for.
 
 "Add Liquid Glass" usually means step 1 or 2. Reaching for `glassEffect` first is the mistake.
+
+### Which component for the structure
+
+Decide this before any glass: the system draws each of these as glass for you, and the wrong one stays wrong however it is styled. Apple (HIG pages Tab bars, Toolbars, Segmented controls, Tab views, Sheets):
+
+| People need to | Use | Apple's words |
+|---|---|---|
+| Move between top-level sections of the app | a tab bar (`TabView`, `examples/13_tab_bar_ios.swift`) | "Use a tab bar to support navigation, not to provide actions." |
+| Act on what is in the current view | toolbar items | "If you need to provide controls that act on elements in the current view, use a toolbar instead." |
+| Switch between closely related views of one thing (the panes of an inspector, the modes of a sheet) | a segmented control (`Picker` with `.pickerStyle(.segmented)`), about five segments at most on iPhone | "Consider a segmented control to switch between closely related subviews … For switching between completely separate sections of an app, use a tab bar instead." |
+| The same on macOS, in the main window area | a tab view; a segmented control in a toolbar or inspector pane | "Use a tab view in the main window area — instead of a segmented control — for view switching." |
+| Do a scoped task, or adjust the view behind without leaving it | a sheet; on iOS and iPadOS it can be nonmodal, so people keep working in the view behind it | "A sheet helps people perform a scoped task that's closely related to their current context." |
+
+- **A `TabView` inside a sheet or inspector.** No Apple page was found that names this case, so it is not a rule. What the lines above say: a tab bar is for the sections of the app, and Apple's own example of switching subviews inside a sheet (Calendar's New Event) is a segmented control. Try both on a device before choosing.
+- Do not rebuild any of these as a row of capsule buttons (section 3).
 
 ## 2. Where glass goes
 
@@ -133,7 +148,7 @@ struct ToolCluster: View {
 
 - A scroll edge effect takes the place of a bar background. **Leave it automatic**; you need no modifier for that. Apple: text that is not inside a glass control needs the more opaque edge. Observed: with `.soft`, rows stayed faintly readable behind a bare title in a custom bar. One edge effect per pane.
 - `backgroundExtensionEffect()` on a hero image or tinted background lets it continue under a sidebar or inspector; text and controls go in an overlay above it.
-- Tab bar: `TabView` with a `Tab(role: .search)`, `tabBarMinimizeBehavior(.onScrollDown)` (iPhone), `tabViewBottomAccessory` for app-wide controls such as playback (not macOS).
+- Tab bar (`examples/13_tab_bar_ios.swift`): `TabView` with a `Tab(role: .search)`, `tabBarMinimizeBehavior(.onScrollDown)` (iPhone), `tabViewBottomAccessory` for app-wide controls such as playback (not macOS).
 - 27: `visibilityPriority` (macOS from 26.1), `ToolbarOverflowMenu`, `.topBarPinnedTrailing`, `toolbarMinimizationBehavior`.
 - SDK exceptions: `ToolbarSpacer` and `sharedBackgroundVisibility` do not exist on tvOS or watchOS; the search behaviour `.minimize` does not exist on macOS; toolbar `matchedTransitionSource` is iOS and iPadOS. Typecheck on every platform you ship.
 
@@ -190,6 +205,18 @@ SDK: each expression fails to typecheck for iOS against the 27.2 SDK (a missing 
 7. Typechecked for every platform and deployment target you ship (`check.sh` shows how, with no simulator). No glass API on visionOS.
 8. Looked at: at rest and scrolled, over light and dark content, at a compact width, with Reduce Motion, Reduce Transparency, Increase Contrast and large text.
 
-To see a rule working, run Glass Playground: each screen is one rule as a labelled Don't / Do pair.
+To see a rule working, run Glass Playground (`-demo <name>` opens a screen at launch): each screen is one rule as a labelled Don't / Do pair.
+
+| Section | Screen (`-demo` name) |
+|---|---|
+| 0 Facts; 2 regular, clear, tint | Variants and size (`variants`) |
+| 2 Where glass goes | Layering mistakes (`layering`), Clear glass over media (`clearOverMedia`) |
+| 4 Grouping | Merging and spacing (`spacing`), Union (`union`), Toolbar grouping (`toolbar`) |
+| 5 Morphing and transitions | Morphing (`morph`), Presentations from their source (`presentations`) |
+| 6 Custom controls | Custom controls (`controls`) |
+| 7 Shape | Concentric shapes (`concentric`) |
+| 8 Bars and edges | Custom bars and scroll edges (`bars`), Background extension (`backgroundExtension`), Tab bar and accessory (`tabBar`, iOS) |
+| 9 Accessibility | Accessibility settings (`accessibility`) |
+| 10 UIKit and AppKit | UIKit glass (`uikit`, iOS), AppKit glass (`appkit`, macOS) |
 
 Not affiliated with Apple. Liquid Glass is Apple's design; names here come from the public SDKs, guidance from Apple's public sessions and documentation.

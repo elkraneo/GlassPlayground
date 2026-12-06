@@ -18,7 +18,7 @@ tc() {  # platform version file
 for f in 01_cluster_morph 02_union 03_custom_control 04_toolbar_grouping 06_bars_edges 07_concentric 08_clear_over_media 09_accessibility; do
   for v in 26.0 27.0; do tc ios $v examples/$f.swift; tc macos $v examples/$f.swift; done
 done
-for v in 26.0 27.0; do tc ios $v examples/05_sheet_zoom_ios.swift; tc ios $v examples/10_uikit.swift; tc macos $v examples/11_appkit.swift; done
+for v in 26.0 27.0; do tc ios $v examples/05_sheet_zoom_ios.swift; tc ios $v examples/10_uikit.swift; tc ios $v examples/13_tab_bar_ios.swift; tc macos $v examples/11_appkit.swift; done
 tc ios 27.0 examples/12_names_in_prose_ios.swift   # names cited in the prose of SKILL.md
 # custom glass on tvOS and watchOS
 for f in 01_cluster_morph 02_union 03_custom_control 09_accessibility; do tc tvos 26.0 examples/$f.swift; tc watchos 26.0 examples/$f.swift; done

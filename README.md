@@ -53,12 +53,15 @@ Useful launch arguments: `-demo morph` opens a screen, `-autoplay YES` toggles t
 
 ## The skill
 
-[`skill/liquid-glass`](skill/liquid-glass) is an agent skill: one `SKILL.md` with the rules, eleven examples, and `check.sh`. The script typechecks the examples (iOS and macOS at 26.0 and 27.0, the custom-glass ones also on tvOS and watchOS) and confirms that every name in the skill's wrong-names table is rejected by the compiler. No simulator needed.
+[`skill/liquid-glass`](skill/liquid-glass) is an agent skill: one `SKILL.md` with the rules, example files, and `check.sh`. The script typechecks the examples (iOS and macOS at 26.0 and 27.0, the custom-glass ones also on tvOS and watchOS) and confirms that every name in the skill's wrong-names table is rejected by the compiler. No simulator needed.
 
 ```sh
-cp -R skill/liquid-glass ~/.claude/skills/        # Claude Code
-cp -R skill/liquid-glass ~/.agents/skills/        # Codex and others
+# from the repo root; a link, so `git pull` updates the skill (remove an earlier copy first)
+ln -s "$PWD/skill/liquid-glass" ~/.claude/skills/liquid-glass     # Claude Code
+ln -s "$PWD/skill/liquid-glass" ~/.agents/skills/liquid-glass     # Codex and others
 ```
+
+The skill loads by itself when a task mentions Liquid Glass or is about a bar, tab view, sheet, inspector or custom row of controls on OS 26 or 27. To be sure, name it: "use the liquid-glass skill".
 
 A small test, one run per cell, so an indication and no more: the same small model (Claude Haiku, no tools) wrote three screens with and without the skill as its only guidance. Every file compiled. Without the skill, two of three had a layering mistake: a custom bar laid over the list with a soft edge behind bare text, and glass buttons on a glass panel. With it, none did (`safeAreaBar` with the automatic edge; bordered buttons on the panel). The answers were read, not run. The skill was also reviewed adversarially by a second model against the SDK, and corrected.
 

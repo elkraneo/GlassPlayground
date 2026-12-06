@@ -30,8 +30,10 @@ struct SearchTabs: View {
 
 struct ShapesAndStyles: View {
     var isOn: Bool
+    @State private var pane = 0
     var body: some View {
         VStack {
+            Picker("Pane", selection: $pane) { Text("Blend").tag(0); Text("Fill").tag(1) }.pickerStyle(.segmented)
             Button("Clear") { }.buttonStyle(.glass(.clear))
             Text("Concentric").padding().background(.tint.opacity(0.3), in: .rect(corners: .concentric))
             Text("Switchable").padding().glassEffect(isOn ? .regular : .identity)
